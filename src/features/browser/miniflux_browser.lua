@@ -239,16 +239,6 @@ function MinifluxBrowser:onLeftButtonTap()
         },
     })
 
-    -- Always show close button
-    table.insert(buttons, {
-        {
-            text = _('Close'),
-            callback = function()
-                UIManager:close(self.config_dialog)
-            end,
-        },
-    })
-
     self.config_dialog = ButtonDialogTitle:new({
         title = _('Miniflux Settings'),
         title_align = 'center',
