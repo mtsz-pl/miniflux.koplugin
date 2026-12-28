@@ -181,9 +181,10 @@ function MinifluxEndOfBook:showDialog(entry_info)
                         return
                     end
 
+                    -- Close the reader before deleting the files it is reading
+                    showHome()
                     local success = EntryPaths.deleteLocalEntry(entry_info.entry_id)
                     if success then
-                        showHome()
                         -- Return to the browser view where the user was before opening this entry
                         self:returnToBrowser()
                     end

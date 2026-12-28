@@ -1022,11 +1022,9 @@ function MinifluxBrowser:performBatchDelete(local_entries)
         Notification:error(_('Failed to delete entries'))
     end
 
-    -- Refresh view to update the entries list
-    self:refreshCurrentViewData()
-
-    -- Exit selection mode
+    -- Exit selection mode, then rebuild the list in normal mode
     self:transitionTo(BrowserMode.NORMAL)
+    self:refreshCurrentViewData()
 end
 
 ---Get configuration for rebuilding entry items
