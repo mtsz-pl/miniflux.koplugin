@@ -1,4 +1,5 @@
 local _ = require('gettext')
+local T = require('ffi/util').template
 local Notification = require('shared/widgets/notification')
 local EntryPaths = require('domains/utils/entry_paths')
 local EntryMetadata = require('domains/utils/entry_metadata')
@@ -26,12 +27,12 @@ local function batchChangeStatus(entry_ids, new_status, deps)
     -- Prepare status-specific messages
     local progress_message, success_message, offline_message
     if new_status == 'read' then
-        progress_message = _('Marking ') .. #entry_ids .. _(' entries as read...')
-        success_message = _('Successfully marked ') .. #entry_ids .. _(' entries as read')
+        progress_message = T(_('Marking %1 entries as read...'), #entry_ids)
+        success_message = T(_('Successfully marked %1 entries as read'), #entry_ids)
         offline_message = _('Marked as read (will sync when online)')
     else -- 'unread'
-        progress_message = _('Marking ') .. #entry_ids .. _(' entries as unread...')
-        success_message = _('Successfully marked ') .. #entry_ids .. _(' entries as unread')
+        progress_message = T(_('Marking %1 entries as unread...'), #entry_ids)
+        success_message = T(_('Successfully marked %1 entries as unread'), #entry_ids)
         offline_message = _('Marked as unread (will sync when online)')
     end
 

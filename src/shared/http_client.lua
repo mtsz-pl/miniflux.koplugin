@@ -4,6 +4,7 @@ local ltn12 = require('ltn12')
 local socket = require('socket')
 local socketutil = require('socketutil')
 local _ = require('gettext')
+local T = require('ffi/util').template
 local Files = require('shared/files')
 local util = require('util')
 local Notification = require('shared/widgets/notification')
@@ -82,7 +83,7 @@ local function buildErrorMessage(code, response_text)
     elseif code == 500 then
         return api_error_message or _('Internal server error')
     else
-        return api_error_message or (_('HTTP error: ') .. tostring(code))
+        return api_error_message or T(_('HTTP error: %1'), tostring(code))
     end
 end
 

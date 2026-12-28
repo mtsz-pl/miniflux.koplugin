@@ -170,7 +170,7 @@ function MinifluxBrowser:onLeftButtonTap()
     if not is_online then
         table.insert(buttons, {
             {
-                text = _('Turn Wi-Fi on'),
+                text = _('Turn on Wi-Fi'),
                 callback = function()
                     -- Don't close dialog immediately - keep it open if user cancels Wi-Fi prompt
                     NetworkMgr:runWhenOnline(function()
@@ -774,7 +774,7 @@ function MinifluxBrowser:showSelectionActionsDialog()
     -- Add exit selection mode button
     table.insert(buttons, {
         {
-            text = _('Exit selection mode'),
+            text = _('Exit select mode'),
             callback = function()
                 UIManager:close(self.selection_dialog)
                 self:transitionTo(BrowserMode.NORMAL)

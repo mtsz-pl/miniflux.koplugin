@@ -14,7 +14,7 @@ local ServerConfig = {}
 ---@return table Menu item configuration
 function ServerConfig.getMenuItem(settings)
     return {
-        text = _('Server Settings'),
+        text = _('Server settings'),
         keep_menu_open = true,
         callback = function()
             ServerConfig.showDialog(settings)

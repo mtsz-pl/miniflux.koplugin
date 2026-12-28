@@ -99,11 +99,11 @@ function SettingsView.show(settings, plugin)
                 },
                 section(_('Sorting')),
                 {
-                    _('Sort order'),
+                    _('Sort by'),
                     order_names[settings.order] or '',
                     callback = function()
                         pick(
-                            _('Sort order'),
+                            _('Sort by'),
                             order_options,
                             settings.order,
                             function(value)
@@ -114,11 +114,11 @@ function SettingsView.show(settings, plugin)
                     end,
                 },
                 {
-                    _('Sort direction'),
+                    _('Direction'),
                     direction_names[settings.direction] or '',
                     callback = function()
                         pick(
-                            _('Sort direction'),
+                            _('Direction'),
                             direction_options,
                             settings.direction,
                             function(value)
@@ -165,7 +165,7 @@ function SettingsView.show(settings, plugin)
                 },
                 section(_('Updates')),
                 {
-                    _('Check for Updates'),
+                    _('Check for updates'),
                     '',
                     callback = function()
                         if plugin then

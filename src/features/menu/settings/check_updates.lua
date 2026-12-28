@@ -137,7 +137,7 @@ end
 ---@return table Menu item configuration
 function CheckUpdates.getMenuItem(plugin)
     return {
-        text = _('Check for Updates'),
+        text = _('Check for updates'),
         callback = function()
             local NetworkMgr = require('ui/network/manager')
 

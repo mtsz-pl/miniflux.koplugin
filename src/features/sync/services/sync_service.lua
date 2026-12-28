@@ -181,7 +181,7 @@ function SyncService:processEntryStatusQueue(auto_confirm, silent)
                         end,
                     },
                     {
-                        text = _('Sync Now'),
+                        text = _('Sync now'),
                         callback = function()
                             UIManager:close(sync_dialog)
                             -- Process queue after dialog closes
@@ -276,13 +276,13 @@ function SyncService:processEntryStatusQueue(auto_confirm, silent)
     -- Show completion notification only if not silent
     if not silent then
         if processed_count > 0 then
-            local message = processed_count .. ' entries synced'
             if failed_count > 0 then
-                message = message .. ', ' .. failed_count .. ' failed'
+                Notification:success(T(_('%1 entries synced, %2 failed'), processed_count, failed_count))
+            else
+                Notification:success(T(_('%1 entries synced'), processed_count))
             end
-            Notification:success(message)
         elseif failed_count > 0 then
-            Notification:error('Failed to sync ' .. failed_count .. ' entries')
+            Notification:error(T(_('%1 entries failed to sync'), failed_count))
         end
     end
 
@@ -376,7 +376,7 @@ function SyncService:showSyncConfirmationDialog(total_count, opts)
                     end,
                 },
                 {
-                    text = _('Sync Now'),
+                    text = _('Sync now'),
                     callback = function()
                         UIManager:close(confirm_dialog)
                         self:executeQueueProcessing(opts)
@@ -487,7 +487,7 @@ function SyncService:clearAllQueues()
             table.insert(failed_queues, 'category')
         end
 
-        local error_msg = _('Failed to clear queues: ') .. table.concat(failed_queues, ', ')
+        local error_msg = T(_('Failed to clear queues: %1'), table.concat(failed_queues, ', '))
         logger.err(
             '[Miniflux:SyncService] Failed to clear queues:',
             table.concat(failed_queues, ', ')

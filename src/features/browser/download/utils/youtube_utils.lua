@@ -62,7 +62,7 @@ function YouTubeUtils.getVideoInfo(video_id)
 
     -- Use direct thumbnail URL (fast, no network calls)
     return {
-        title = 'YouTube Video Thumbnail',
+        title = _('YouTube Video Thumbnail'),
         thumbnail_url = string.format('https://i.ytimg.com/vi/%s/hqdefault.jpg', video_id),
     }
 end

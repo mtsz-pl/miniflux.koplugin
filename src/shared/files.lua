@@ -1,5 +1,7 @@
 local lfs = require('libs/libkoreader-lfs')
 local Error = require('shared/error')
+local _ = require('gettext')
+local T = require('ffi/util').template
 
 -- **Files** - Basic file utilities for common file operations like writing,
 -- directory creation, and path manipulation.
@@ -27,13 +29,13 @@ end
 function Files.writeFile(file_path, content)
     local file, errmsg = io.open(file_path, 'w')
     if not file then
-        return nil, Error.new('Failed to open file for writing: ' .. (errmsg or 'unknown error'))
+        return nil, Error.new(T(_('Failed to open file for writing: %1'), errmsg or _('unknown error')))
     end
 
     local success, write_errmsg = file:write(content)
     if not success then
         file:close()
-        return nil, Error.new('Failed to write content: ' .. (write_errmsg or 'unknown error'))
+        return nil, Error.new(T(_('Failed to write content: %1'), write_errmsg or _('unknown error')))
     end
 
     file:close()
@@ -47,7 +49,7 @@ function Files.createDirectory(dir_path)
     if not lfs.attributes(dir_path, 'mode') then
         local success = lfs.mkdir(dir_path)
         if not success then
-            return nil, Error.new('Failed to create directory')
+            return nil, Error.new(_('Failed to create directory'))
         end
     end
     return true, nil

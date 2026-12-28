@@ -177,7 +177,7 @@ function Browser:showSelectionActionsDialog()
     -- Add exit selection mode button
     table.insert(buttons, {
         {
-            text = _('Exit selection mode'),
+            text = _('Exit select mode'),
             callback = function()
                 UIManager:close(self.selection_dialog)
                 self:transitionTo(BrowserMode.NORMAL)
