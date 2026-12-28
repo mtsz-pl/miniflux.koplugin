@@ -109,11 +109,11 @@ end
 ---@return string filter_mode_subtitle
 function ViewUtils.buildFilterModeSubtitle(settings)
     if not settings then
-        return '◯ Show all entries' -- Default to show all entries
+        return _('◯ Show all entries') -- Default to show all entries
     end
 
     local hide_read = settings.hide_read_entries
-    return hide_read and '⊘ Showing unread entries only' or '◯ Show all entries'
+    return hide_read and _('⊘ Showing unread entries only') or _('◯ Show all entries')
 end
 
 return ViewUtils

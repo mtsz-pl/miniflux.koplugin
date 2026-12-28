@@ -170,7 +170,7 @@ function MinifluxBrowser:onLeftButtonTap()
     if not is_online then
         table.insert(buttons, {
             {
-                text = _('Turn Wi-Fi on'),
+                text = _('Turn on Wi-Fi'),
                 callback = function()
                     -- Don't close dialog immediately - keep it open if user cancels Wi-Fi prompt
                     NetworkMgr:runWhenOnline(function()
@@ -214,12 +214,27 @@ function MinifluxBrowser:onLeftButtonTap()
         })
     end
 
-    -- Always show close button
     table.insert(buttons, {
         {
-            text = _('Close'),
+            text = _('Sync status changes'),
             callback = function()
                 UIManager:close(self.config_dialog)
+                NetworkMgr:runWhenOnline(function()
+                    if self.miniflux.sync_service then
+                        self.miniflux.sync_service:processAllQueues()
+                    end
+                end)
+            end,
+        },
+    })
+
+    table.insert(buttons, {
+        {
+            text = _('All settings'),
+            callback = function()
+                UIManager:close(self.config_dialog)
+                local SettingsView = require('features/menu/settings/settings_view')
+                SettingsView.show(self.settings, self.miniflux)
             end,
         },
     })
@@ -759,7 +774,7 @@ function MinifluxBrowser:showSelectionActionsDialog()
     -- Add exit selection mode button
     table.insert(buttons, {
         {
-            text = _('Exit selection mode'),
+            text = _('Exit select mode'),
             callback = function()
                 UIManager:close(self.selection_dialog)
                 self:transitionTo(BrowserMode.NORMAL)
@@ -1007,11 +1022,9 @@ function MinifluxBrowser:performBatchDelete(local_entries)
         Notification:error(_('Failed to delete entries'))
     end
 
-    -- Refresh view to update the entries list
-    self:refreshCurrentViewData()
-
-    -- Exit selection mode
+    -- Exit selection mode, then rebuild the list in normal mode
     self:transitionTo(BrowserMode.NORMAL)
+    self:refreshCurrentViewData()
 end
 
 ---Get configuration for rebuilding entry items

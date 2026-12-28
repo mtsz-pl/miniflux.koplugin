@@ -2,6 +2,7 @@ local EntryPaths = require('domains/utils/entry_paths')
 local EntryValidation = require('domains/utils/entry_validation')
 local Error = require('shared/error')
 local logger = require('logger')
+local _ = require('gettext')
 
 -- **Entry Metadata Utilities** - DocSettings operations and metadata management
 -- Handles saving, loading, and updating entry metadata using KOReader's DocSettings
@@ -24,14 +25,14 @@ local EntryMetadata = {}
 function EntryMetadata.saveMetadata(params)
     local entry_data = params.entry_data
     if not entry_data or not entry_data.id then
-        return nil, Error.new('Invalid entry data')
+        return nil, Error.new(_('Invalid entry data'))
     end
 
     local images_mapping = params.images_mapping or {}
 
     local html_file = EntryPaths.getEntryHtmlPath(entry_data.id)
     if not html_file then
-        return nil, Error.new('Could not determine HTML file path')
+        return nil, Error.new(_('Could not determine HTML file path'))
     end
 
     local DocSettings = require('docsettings')
@@ -158,12 +159,12 @@ end
 ---@return nil, Error|nil error
 function EntryMetadata.updateMetadata(entry_id, updates)
     if not EntryValidation.isValidId(entry_id) then
-        return nil, Error.new('Invalid entry ID')
+        return nil, Error.new(_('Invalid entry ID'))
     end
 
     local html_file = EntryPaths.getEntryHtmlPath(entry_id)
     if not html_file then
-        return nil, Error.new('Could not determine HTML file path')
+        return nil, Error.new(_('Could not determine HTML file path'))
     end
 
     local DocSettings = require('docsettings')
@@ -171,7 +172,7 @@ function EntryMetadata.updateMetadata(entry_id, updates)
 
     local entry_metadata = doc_settings:readSetting('miniflux_entry')
     if not entry_metadata or not entry_metadata.id then
-        return nil, Error.new('No miniflux metadata found')
+        return nil, Error.new(_('No miniflux metadata found'))
     end
 
     -- Update nested fields

@@ -39,7 +39,7 @@ function HtmlUtils.processEntryContent(raw_content, options)
     local include_images = options.include_images
 
     if not entry_data or not raw_content then
-        return nil, Error.new('Invalid parameters for HTML processing')
+        return nil, Error.new(_('Invalid parameters for HTML processing'))
     end
 
     -- Process and clean content
@@ -54,7 +54,7 @@ function HtmlUtils.processEntryContent(raw_content, options)
     local html_content = HtmlUtils.createHtmlDocument(entry_data, processed_content)
 
     if not html_content then
-        return nil, Error.new('Failed to process HTML content')
+        return nil, Error.new(_('Failed to process HTML content'))
     end
 
     return html_content, nil

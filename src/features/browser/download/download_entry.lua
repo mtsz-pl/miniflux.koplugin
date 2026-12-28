@@ -447,7 +447,7 @@ function EntryWorkflow.execute(deps)
             title
         )
         local user_wants_to_continue = Trapper:info(
-            T(WORKFLOW_MESSAGES.DOWNLOAD_PREPARING, context.title or _('Unknown Entry'))
+            T(WORKFLOW_MESSAGES.DOWNLOAD_PREPARING, context.title or _('Unknown item'))
         )
 
         -- Handle cancellation using unified handler (checks current phase for appropriate options)

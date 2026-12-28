@@ -1,4 +1,5 @@
 local MultiInputDialog = require('ui/widget/multiinputdialog')
+local TestConnection = require('features/menu/settings/test_connection')
 local UIManager = require('ui/uimanager')
 local Notification = require('shared/widgets/notification')
 local MinifluxEvent = require('shared/event')
@@ -7,19 +8,6 @@ local _ = require('gettext')
 -- **Server Configuration Settings** - Handles server address and API token
 -- configuration dialog.
 local ServerConfig = {}
-
----Get the menu item for server configuration
----@param settings MinifluxSettings Settings instance
----@return table Menu item configuration
-function ServerConfig.getMenuItem(settings)
-    return {
-        text = _('Server Settings'),
-        keep_menu_open = true,
-        callback = function()
-            ServerConfig.showDialog(settings)
-        end,
-    }
-end
 
 ---Show server configuration dialog
 ---@param settings MinifluxSettings Settings instance
@@ -47,6 +35,19 @@ function ServerConfig.showDialog(settings)
         buttons = {
             {
                 {
+                    text = _('Test connection'),
+                    callback = function()
+                        local fields = settings_dialog:getFields()
+                        if not fields[1] or fields[1] == '' then
+                            Notification:error(_('Server address is required'))
+                            return
+                        end
+                        TestConnection.testWithCredentials(fields[1], fields[2] or '')
+                    end,
+                },
+            },
+            {
+                {
                     text = _('Cancel'),
                     callback = function()
                         UIManager:close(settings_dialog)
@@ -69,7 +70,6 @@ function ServerConfig.showDialog(settings)
                             server_address = settings.server_address,
                         })
 
-                        Notification:success(_('Settings saved'))
                         UIManager:close(settings_dialog)
                     end,
                 },

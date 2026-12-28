@@ -1,7 +1,5 @@
 local DataStorage = require('datastorage')
 local lfs = require('libs/libkoreader-lfs')
-local ReaderUI = require('apps/reader/readerui')
-local FileManager = require('apps/filemanager/filemanager')
 local _ = require('gettext')
 local logger = require('logger')
 
@@ -64,7 +62,6 @@ end
 ---@return boolean success True if deletion succeeded
 function EntryPaths.deleteLocalEntry(entry_id)
     local _ = require('gettext')
-    local Notification = require('shared/widgets/notification')
     local FFIUtil = require('ffi/util')
 
     local entry_dir = EntryPaths.getEntryDirectory(entry_id)
@@ -78,31 +75,11 @@ function EntryPaths.deleteLocalEntry(entry_id)
             '[Miniflux:EntryPaths] Invalidated download cache after deleting entry',
             entry_id
         )
-        Notification:success(_('Local entry deleted successfully'))
-
-        -- Open Miniflux folder
-        EntryPaths.openMinifluxFolder()
 
         return true
     else
         Notification:error(_('Failed to delete local entry: ') .. tostring(ok))
         return false
-    end
-end
-
----Open the Miniflux folder in file manager
----@return nil
-function EntryPaths.openMinifluxFolder()
-    local download_dir = EntryPaths.getDownloadDir()
-
-    if ReaderUI.instance then
-        ReaderUI.instance:onClose()
-    end
-
-    if FileManager.instance then
-        FileManager.instance:reinit(download_dir)
-    else
-        FileManager:showFiles(download_dir)
     end
 end
 

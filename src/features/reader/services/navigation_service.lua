@@ -1,6 +1,7 @@
 local lfs = require('libs/libkoreader-lfs')
 local Notification = require('shared/widgets/notification')
 local _ = require('gettext')
+local T = require('ffi/util').template
 local logger = require('logger')
 
 -- Import dependencies
@@ -15,8 +16,8 @@ local DIRECTION_ASC = 'asc'
 local DIRECTION_DESC = 'desc'
 local PUBLISHED_AFTER = 'published_after'
 local PUBLISHED_BEFORE = 'published_before'
-local MSG_FINDING_PREVIOUS = 'Finding previous entry...'
-local MSG_FINDING_NEXT = 'Finding next entry...'
+local MSG_FINDING_PREVIOUS = _('Finding previous entry...')
+local MSG_FINDING_NEXT = _('Finding next entry...')
 
 -- Converts an ISO-8601 UTC timestamp (e.g. "2025-09-21T16:43:45Z") to a Unix
 -- timestamp. Miniflux returns published_at in UTC with a "Z" suffix, but
@@ -251,7 +252,8 @@ function Navigation.handleLocalNavigation(options)
             Notification:error(_('Failed to open target entry'))
         end
     else
-        Notification:info(_('No ' .. direction .. ' entry available in local files'))
+        local direction_name = direction == DIRECTION_PREVIOUS and _('previous') or _('next')
+        Notification:info(T(_('No %1 entry available in local files'), direction_name))
     end
 end
 

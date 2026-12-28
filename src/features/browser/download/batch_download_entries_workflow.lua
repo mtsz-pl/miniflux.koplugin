@@ -62,7 +62,7 @@ function BatchDownloadEntriesWorkflow.execute(deps)
             batch_state.current_entry_title = entry_title
 
             -- Show progress for current entry
-            local progress_message = total_entries == 1 and T(_('Downloading: %1'), entry_title)
+            local progress_message = total_entries == 1 and _('Downloading…') .. ' ' .. entry_title
                 or T(_('Downloading %1/%2: %3'), entry_index, total_entries, entry_title)
 
             local user_wants_to_continue

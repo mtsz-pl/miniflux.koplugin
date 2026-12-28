@@ -494,7 +494,7 @@ function UpdateService:downloadAndInstall(update_info)
     os.execute('mkdir -p "' .. temp_dir .. '"')
 
     -- Show initial progress
-    local initial_message = string.format(_('Downloading %s...'), update_info.latest_version)
+    local initial_message = _('Downloading…') .. ' ' .. update_info.latest_version
     if not Trapper:info(initial_message) then
         -- User dismissed, cancel update
         os.execute('rm -rf "' .. temp_dir .. '"')
@@ -622,8 +622,8 @@ function UpdateService:downloadAndInstall(update_info)
             ),
             update_info.latest_version
         ),
-        ok_text = _('Restart Now'),
-        cancel_text = _('Restart Later'),
+        ok_text = _('Restart now'),
+        cancel_text = _('Restart later'),
         ok_callback = function()
             Notification:info(_('Restarting KOReader...'), { timeout = 2 })
             UIManager:nextTick(function()
