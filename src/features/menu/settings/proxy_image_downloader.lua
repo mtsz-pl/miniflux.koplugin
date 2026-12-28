@@ -5,19 +5,6 @@ local _ = require('gettext')
 -- **Proxy Image Downloader Settings** - Handles proxy configuration for image downloads
 local ProxyImageDownloader = {}
 
----Get the menu item for proxy image downloader configuration
----@param settings MinifluxSettings Settings instance
----@return table Menu item configuration
-function ProxyImageDownloader.getMenuItem(settings)
-    return {
-        text = _('Proxy Image Downloader'),
-        keep_menu_open = true,
-        callback = function()
-            ProxyImageDownloader.showDialog(settings)
-        end,
-    }
-end
-
 ---Show proxy image downloader configuration dialog
 ---@param settings MinifluxSettings Settings instance
 ---@return nil

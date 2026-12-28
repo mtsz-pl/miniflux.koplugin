@@ -9,19 +9,6 @@ local _ = require('gettext')
 -- configuration dialog.
 local ServerConfig = {}
 
----Get the menu item for server configuration
----@param settings MinifluxSettings Settings instance
----@return table Menu item configuration
-function ServerConfig.getMenuItem(settings)
-    return {
-        text = _('Server settings'),
-        keep_menu_open = true,
-        callback = function()
-            ServerConfig.showDialog(settings)
-        end,
-    }
-end
-
 ---Show server configuration dialog
 ---@param settings MinifluxSettings Settings instance
 ---@return nil

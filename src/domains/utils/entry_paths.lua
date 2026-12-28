@@ -1,7 +1,5 @@
 local DataStorage = require('datastorage')
 local lfs = require('libs/libkoreader-lfs')
-local ReaderUI = require('apps/reader/readerui')
-local FileManager = require('apps/filemanager/filemanager')
 local _ = require('gettext')
 local logger = require('logger')
 
@@ -82,22 +80,6 @@ function EntryPaths.deleteLocalEntry(entry_id)
     else
         Notification:error(_('Failed to delete local entry: ') .. tostring(ok))
         return false
-    end
-end
-
----Open the Miniflux folder in file manager
----@return nil
-function EntryPaths.openMinifluxFolder()
-    local download_dir = EntryPaths.getDownloadDir()
-
-    if ReaderUI.instance then
-        ReaderUI.instance:onClose()
-    end
-
-    if FileManager.instance then
-        FileManager.instance:reinit(download_dir)
-    else
-        FileManager:showFiles(download_dir)
     end
 end
 

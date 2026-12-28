@@ -9,19 +9,6 @@ local _ = require('gettext')
 -- styletweaks directory for use with KOReader's styletweaks functionality.
 local CopyCss = {}
 
----Get the menu item for CSS copying functionality
----@param plugin table Plugin instance with path property
----@return table Menu item configuration
-function CopyCss.getMenuItem(plugin)
-    return {
-        text = _('Copy miniflux.css'),
-        keep_menu_open = true,
-        callback = function()
-            CopyCss.copyCssToStyletweaks(plugin)
-        end,
-    }
-end
-
 ---Copy CSS file to styletweaks directory
 ---@param plugin table Plugin instance with path property
 ---@return nil
