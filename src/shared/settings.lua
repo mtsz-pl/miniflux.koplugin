@@ -24,7 +24,7 @@ local DEFAULTS = {
     proxy_image_downloader_token = '',
 
     -- Auto-Update settings
-    auto_update_enabled = true,
+    auto_update_enabled = false,
     auto_update_check_frequency = 'weekly', -- 'daily', 'weekly', 'monthly', 'manual'
     auto_update_include_beta = false,
     auto_update_last_check = 0, -- timestamp of last check
