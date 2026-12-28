@@ -21,6 +21,17 @@ local EntryPaths = require('domains/utils/entry_paths')
 local EntryValidation = require('domains/utils/entry_validation')
 local EntryMetadata = require('domains/utils/entry_metadata')
 
+local function showHome()
+    local ReaderUI = require('apps/reader/readerui')
+    if ReaderUI.instance then
+        ReaderUI.instance:onHome()
+    end
+    local FileManager = require('apps/filemanager/filemanager')
+    if FileManager.instance then
+        FileManager.instance:onHome()
+    end
+end
+
 ---@class MinifluxEndOfBook : EventListener
 ---@field miniflux Miniflux The main Miniflux plugin instance
 ---@field wrapped_method table The wrapped method object
@@ -172,10 +183,7 @@ function MinifluxEndOfBook:showDialog(entry_info)
 
                     local success = EntryPaths.deleteLocalEntry(entry_info.entry_id)
                     if success then
-                        local ReaderUI = require('apps/reader/readerui')
-                        if ReaderUI.instance then
-                            ReaderUI.instance:onClose()
-                        end
+                        showHome()
                         -- Return to the browser view where the user was before opening this entry
                         self:returnToBrowser()
                     end
@@ -194,10 +202,7 @@ function MinifluxEndOfBook:showDialog(entry_info)
                 text = _('⌂ Return to Miniflux'),
                 callback = function()
                     UIManager:close(dialog)
-                    local ReaderUI = require('apps/reader/readerui')
-                    if ReaderUI.instance then
-                        ReaderUI.instance:onClose()
-                    end
+                    showHome()
                     self:returnToBrowser()
                 end,
             },
