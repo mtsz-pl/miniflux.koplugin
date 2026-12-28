@@ -81,10 +81,7 @@ function SettingsView.show(settings, plugin)
     end
 
     showMain = function()
-        kv = KeyValuePage:new({
-            title = _('Settings'),
-            value_overflow_align = 'right',
-            kv_pairs = {
+        local kv_pairs = {
                 section(_('Connection')),
                 {
                     _('Server settings'),
@@ -222,7 +219,16 @@ function SettingsView.show(settings, plugin)
                         ExportLogs.getMenuItem().callback()
                     end,
                 },
-            },
+        }
+        for _, entry in ipairs(kv_pairs) do
+            if type(entry) == 'table' and not entry.separator then
+                entry.key_bold = false
+            end
+        end
+        kv = KeyValuePage:new({
+            title = _('Settings'),
+            value_overflow_align = 'right',
+            kv_pairs = kv_pairs,
         })
         UIManager:show(kv)
     end

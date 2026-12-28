@@ -214,6 +214,31 @@ function MinifluxBrowser:onLeftButtonTap()
         })
     end
 
+    table.insert(buttons, {
+        {
+            text = _('Sync status changes'),
+            callback = function()
+                UIManager:close(self.config_dialog)
+                NetworkMgr:runWhenOnline(function()
+                    if self.miniflux.sync_service then
+                        self.miniflux.sync_service:processAllQueues()
+                    end
+                end)
+            end,
+        },
+    })
+
+    table.insert(buttons, {
+        {
+            text = _('All settings'),
+            callback = function()
+                UIManager:close(self.config_dialog)
+                local SettingsView = require('features/menu/settings/settings_view')
+                SettingsView.show(self.settings, self.miniflux)
+            end,
+        },
+    })
+
     -- Always show close button
     table.insert(buttons, {
         {
